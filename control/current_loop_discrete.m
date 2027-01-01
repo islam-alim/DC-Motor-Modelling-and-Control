@@ -1,4 +1,4 @@
-clear; clc
+clear; clc; close all
 load('../identification/params_identified.mat')
 
 wc = 3000;  Kp = L*wc;  Ki = R*wc;
@@ -22,3 +22,5 @@ end
 subplot(2,1,1); grid on; ylabel('i, А')
 legend('без anti-windup', 'с anti-windup')
 subplot(2,1,2); grid on; ylabel('u, В'); xlabel('t, мс')
+
+print('../results/current_loop.png', '-dpng', '-r150')

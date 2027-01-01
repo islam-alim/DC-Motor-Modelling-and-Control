@@ -12,7 +12,7 @@ th = 0;
 
 for k = 1:N
     th_ref = 2*pi;                          % один оборот
-    Kp_th = 20;  Wmax = 150;
+    Kp_th = 10;  Wmax = 150;
     w_ref = min(max(Kp_th*(th_ref - th), -Wmax), Wmax);
     ML = 0.05*(t(k) >= 0.3);            % нагрузка с 0,3 с
 
@@ -39,3 +39,5 @@ subplot(3,1,2); plot(t, W); grid on; ylabel('\omega, рад/с')
 subplot(3,1,3); plot(t, I); grid on; ylabel('i, А'); xlabel('t, с')
 
 fprintf('Перерегулирование: %.1f %%\n', max(0, max(TH)/(2*pi) - 1)*100)
+
+print('../results/position_loop.png', '-dpng', '-r150')

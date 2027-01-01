@@ -32,3 +32,5 @@ end
 
 subplot(2,1,1); plot(t, W); grid on; ylabel('\omega, рад/с')
 subplot(2,1,2); plot(t, I); grid on; ylabel('i, А'); xlabel('t, с')
+
+print('../results/speed_loop.png', '-dpng', '-r150')
